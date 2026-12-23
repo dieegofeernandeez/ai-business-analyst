@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-local tooling and credentials
+/.tools/
+/.aws/
+/.codex/
+.env.*
+!.env.example
+
+# Downloaded datasets and generated analytical artifacts
+/data/raw/
+/data/processed/
+/data/warehouse/
+*.duckdb
+*.duckdb.wal

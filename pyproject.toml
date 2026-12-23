@@ -1,0 +1,41 @@
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[project]
+name = "ai-business-analyst"
+version = "0.1.0"
+description = "A portfolio application for grounded business analytics over e-commerce data."
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "duckdb>=2.0.1,<3.0.0",
+    "pandas>=3.1.2,<4.0.0",
+    "pydantic>=2.12.0,<3.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0,<10.0.0",
+    "ruff>=0.14.0,<1.0.0",
+]
+
+[tool.uv]
+required-version = "==0.14.0"
+cache-dir = ".cache/uv"
+
+[tool.uv.build-backend]
+source-include = ["tests/**"]
+source-exclude = ["/.cache", "/.tools", "/.venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-config", "--strict-markers", "-ra"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
