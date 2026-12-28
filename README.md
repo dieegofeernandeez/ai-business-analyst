@@ -8,8 +8,10 @@ against DuckDB, analyze results with Python, and present interactive charts and
 business conclusions. It will also recognize ambiguous questions and unavailable
 information.
 
-**Current stage:** initial project setup. The repository provides development
-tooling and an offline integration check; business features are not implemented.
+**Current stage:** Week 1, data foundation. Development tooling and an offline
+integration checks are ready. Olist's original CSVs are acquired locally, and
+99,441 typed orders are loaded into DuckDB with atomic snapshot replacement.
+Customer and item ingestion follow; natural-language query features are planned.
 
 ## Requirements
 
@@ -71,16 +73,24 @@ stays outside the build inputs. Source distributions include the tests; local
 tooling, caches, and the virtual environment are explicitly excluded.
 
 GitHub Actions runs lint, formatting, tests, and a package build using the same
-Python pin and dependency lock. Hosted CI must still be verified after an
-authorized push.
+Python pin and dependency lock. Its hosted run status has not been checked by the
+assistant.
 
 ## Repository structure
 
 ```text
 .github/workflows/ci.yml       Continuous integration
 src/ai_business_analyst/       Installable application package
-tests/integration/            Offline integration checks
+src/ai_business_analyst/data/  Source profiling, shared contract, and orders loader
+src/ai_business_analyst/data/sql/  Packaged staging schema SQL
+tests/integration/            Offline data-stack and transactional loading tests
+tests/unit/                   Profiling behavior and malformed-input tests
+tests/fixtures/               Independently created synthetic CSVs
 docs/architecture.md          Application boundaries and planned workflow
+docs/data-source.md           Olist provenance, inventory, and inspection plan
+docs/data-dictionary.md       Observed file structure and orders findings
+docs/orders-ingestion.md      Typed loading walkthrough and inspection commands
+docs/data/                    Metadata, source profiles, and load validation
 docs/decisions/               Architecture decision records
 docs/project-status.md        Current milestone and next step
 AGENTS.md                     Instructions for future coding sessions
@@ -90,8 +100,44 @@ uv.lock                       Resolved dependency versions
 ```
 
 Ignored local artifacts include `.tools/`, `.cache/`, `.venv/`, downloaded data,
-generated DuckDB databases, and secrets. Future synthetic test fixtures belong in
+generated DuckDB databases, and secrets. Synthetic test fixtures belong in
 version control.
+
+## Inspect the local orders CSV
+
+The original files are stored in ignored `data/raw/` in this checkout. Other
+checkouts must acquire them separately; see [source discovery](docs/data-source.md).
+
+```bash
+./.tools/bin/uv run --locked python -m ai_business_analyst.data.profile_orders \
+  data/raw/olist_orders_dataset.csv
+```
+
+This command reads the source and prints aggregate JSON: row counts, identifier
+uniqueness, blank cells, statuses, timestamp ranges, and chronology flags. It does
+not create a database or print individual source rows. See the
+[data dictionary](docs/data-dictionary.md) for definitions, findings, and proposed
+database types. The CSVs stay unchanged, and profiling tests use synthetic files.
+
+## Load orders into DuckDB
+
+```bash
+./.tools/bin/uv run --locked python -m ai_business_analyst.data.load_orders \
+  data/raw/olist_orders_dataset.csv \
+  --database data/warehouse/ai_business_analyst.duckdb
+```
+
+This command replaces only `staging.orders` within one transaction. Repeating the
+same source produces the same rows. Duplicate keys, malformed input, invalid
+dates, missing required values, and empty snapshots fail without replacing an
+existing valid orders table. Optional dates and source chronology anomalies are
+preserved. The generated database is ignored by Git.
+
+The real snapshot has 99,441 orders. See the
+[ingestion walkthrough](docs/orders-ingestion.md) for the schema, transaction
+explanation, read-only inspection commands, and synthetic test cases. The
+[validation record](docs/data/orders-load-validation.json) reconciles the loaded
+table with the inspected source profile.
 
 ## Development roadmap
 
@@ -114,10 +160,14 @@ Dependencies for later phases will be introduced when needed. See
 
 ## Data and contribution policy
 
-The proposed source is the
+The selected source is the
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
-No dataset is bundled. Its license and attribution requirements must be verified
-before redistribution. Only public or synthetic data is permitted.
+Kaggle's public metadata identifies its license as
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+No dataset is bundled. See [source discovery](docs/data-source.md) for attribution,
+the verified file inventory, and outstanding schema checks. Applicable terms must
+be considered before publishing data or derived artifacts. Only public or
+synthetic data is permitted.
 
 Code, comments, and documentation use English. Changes are incremental and commits
 use Conventional Commits. Commits, pushes, and paid services require explicit

@@ -2,9 +2,13 @@
 
 ## Current milestone
 
-The initial setup establishes an installable Python package, a locked development
-environment, an offline integration check, and continuous integration. Product
-features will be implemented incrementally after this foundation.
+Initial setup established an installable Python package, a locked development
+environment, an offline integration check, and continuous integration. The current
+data-foundation increment has acquired the original CSVs, checked file structure,
+and profiled orders. A typed orders snapshot is now loaded atomically into
+`staging.orders`. See [source discovery](data-source.md), the
+[data dictionary](data-dictionary.md), and [orders ingestion](orders-ingestion.md).
+Product features will be implemented incrementally after this foundation.
 
 ## Application boundaries
 
@@ -35,9 +39,14 @@ UI calls the API; business logic belongs in reusable application modules.
 - Use SQL for joins and aggregation; use Pandas for bounded result analysis.
 - Verify dataset licensing and attribution before redistribution.
 
-No source data or database is included in the initial setup. Data dictionaries and
-metric definitions will be created during dataset inspection, rather than assuming
-source characteristics before checking them.
+Original CSVs are now stored locally in ignored `data/raw/`, with aggregate
+inspection artifacts tracked under `docs/data/`. The ignored warehouse at
+`data/warehouse/ai_business_analyst.duckdb` contains the typed orders snapshot.
+Its types and constraints come from packaged SQL; the source contract is shared
+between profiling and ingestion. Full snapshot replacement runs inside one
+transaction, retaining an existing valid snapshot on failure and preserving
+source anomalies. See [decision 0002](decisions/0002-orders-snapshot-ingestion.md).
+Cross-table ingestion and business metric definitions are subsequent increments.
 
 ## Future question workflow
 
@@ -71,3 +80,4 @@ authorization.
 ## Decision records
 
 See [0001: Project foundation](decisions/0001-project-foundation.md).
+See [0002: Orders snapshot ingestion](decisions/0002-orders-snapshot-ingestion.md).

@@ -1,0 +1,58 @@
+{
+  "retrieved_on": "2026-12-23",
+  "verification_scope": "Publisher metadata only; no CSV downloaded or profiled.",
+  "sources": {
+    "dataset_page": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "metadata_endpoint": "https://www.kaggle.com/api/v1/datasets/view/olistbr/brazilian-ecommerce",
+    "file_inventory_endpoint": "https://www.kaggle.com/api/v1/datasets/list/olistbr/brazilian-ecommerce",
+    "license_deed": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "dataset": {
+    "reference": "olistbr/brazilian-ecommerce",
+    "title": "Brazilian E-Commerce Public Dataset by Olist",
+    "publisher": "Olist",
+    "publisher_reference": "olistbr",
+    "current_version": 2,
+    "last_updated": "2021-10-01T19:08:27.97Z",
+    "license": "CC BY-NC-SA 4.0",
+    "reported_total_bytes": 126186995
+  },
+  "files": [
+    {
+      "name": "olist_customers_dataset.csv",
+      "reported_bytes": 9033957
+    },
+    {
+      "name": "olist_geolocation_dataset.csv",
+      "reported_bytes": 61273883
+    },
+    {
+      "name": "olist_order_items_dataset.csv",
+      "reported_bytes": 15438671
+    },
+    {
+      "name": "olist_order_payments_dataset.csv",
+      "reported_bytes": 5777138
+    },
+    {
+      "name": "olist_order_reviews_dataset.csv",
+      "reported_bytes": 14451670
+    },
+    {
+      "name": "olist_orders_dataset.csv",
+      "reported_bytes": 17654914
+    },
+    {
+      "name": "olist_products_dataset.csv",
+      "reported_bytes": 2379446
+    },
+    {
+      "name": "olist_sellers_dataset.csv",
+      "reported_bytes": 174703
+    },
+    {
+      "name": "product_category_name_translation.csv",
+      "reported_bytes": 2613
+    }
+  ]
+}

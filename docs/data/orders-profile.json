@@ -1,0 +1,89 @@
+{
+  "source_file": "olist_orders_dataset.csv",
+  "source_sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+  "columns": [
+    "order_id",
+    "customer_id",
+    "order_status",
+    "order_purchase_timestamp",
+    "order_approved_at",
+    "order_delivered_carrier_date",
+    "order_delivered_customer_date",
+    "order_estimated_delivery_date"
+  ],
+  "row_count": 99441,
+  "null_counts": {
+    "order_id": 0,
+    "customer_id": 0,
+    "order_status": 0,
+    "order_purchase_timestamp": 0,
+    "order_approved_at": 160,
+    "order_delivered_carrier_date": 1783,
+    "order_delivered_customer_date": 2965,
+    "order_estimated_delivery_date": 0
+  },
+  "identifiers": {
+    "order_id": {
+      "distinct_count": 99441,
+      "duplicate_rows": 0
+    },
+    "customer_id": {
+      "distinct_count": 99441,
+      "duplicate_rows": 0
+    }
+  },
+  "status_counts": {
+    "approved": 2,
+    "canceled": 625,
+    "created": 5,
+    "delivered": 96478,
+    "invoiced": 314,
+    "processing": 301,
+    "shipped": 1107,
+    "unavailable": 609
+  },
+  "timestamps": {
+    "order_purchase_timestamp": {
+      "valid_count": 99441,
+      "invalid_count": 0,
+      "minimum": "2016-09-04T21:15:19",
+      "maximum": "2018-10-17T17:30:18"
+    },
+    "order_approved_at": {
+      "valid_count": 99281,
+      "invalid_count": 0,
+      "minimum": "2016-09-15T12:16:38",
+      "maximum": "2018-09-03T17:40:06"
+    },
+    "order_delivered_carrier_date": {
+      "valid_count": 97658,
+      "invalid_count": 0,
+      "minimum": "2016-10-08T10:34:01",
+      "maximum": "2018-09-11T19:48:28"
+    },
+    "order_delivered_customer_date": {
+      "valid_count": 96476,
+      "invalid_count": 0,
+      "minimum": "2016-10-11T13:46:32",
+      "maximum": "2018-10-17T13:22:46"
+    },
+    "order_estimated_delivery_date": {
+      "valid_count": 99441,
+      "invalid_count": 0,
+      "minimum": "2016-09-30T00:00:00",
+      "maximum": "2018-11-12T00:00:00"
+    }
+  },
+  "chronology_violations": {
+    "approval_before_purchase": 0,
+    "carrier_handoff_before_purchase": 166,
+    "customer_delivery_before_purchase": 0,
+    "customer_delivery_before_carrier_handoff": 23,
+    "estimated_delivery_before_purchase": 0
+  },
+  "quality_flags": {
+    "delivered_without_valid_approval": 14,
+    "delivered_without_valid_carrier_handoff": 2,
+    "delivered_without_valid_customer_delivery": 8
+  }
+}

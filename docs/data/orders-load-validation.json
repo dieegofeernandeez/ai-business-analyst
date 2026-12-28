@@ -1,0 +1,116 @@
+{
+  "verified_on": "2026-12-28",
+  "source_file": "olist_orders_dataset.csv",
+  "source_sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+  "database_path": "data/warehouse/ai_business_analyst.duckdb",
+  "table_name": "staging.orders",
+  "row_count": 99441,
+  "same_rows_after_second_load": true,
+  "raw_source_unchanged": true,
+  "primary_key": "order_id",
+  "schema": [
+    {
+      "column": "order_id",
+      "type": "VARCHAR",
+      "nullable": false,
+      "key": "PRI"
+    },
+    {
+      "column": "customer_id",
+      "type": "VARCHAR",
+      "nullable": false,
+      "key": null
+    },
+    {
+      "column": "order_status",
+      "type": "VARCHAR",
+      "nullable": false,
+      "key": null
+    },
+    {
+      "column": "order_purchase_timestamp",
+      "type": "TIMESTAMP",
+      "nullable": false,
+      "key": null
+    },
+    {
+      "column": "order_approved_at",
+      "type": "TIMESTAMP",
+      "nullable": true,
+      "key": null
+    },
+    {
+      "column": "order_delivered_carrier_date",
+      "type": "TIMESTAMP",
+      "nullable": true,
+      "key": null
+    },
+    {
+      "column": "order_delivered_customer_date",
+      "type": "TIMESTAMP",
+      "nullable": true,
+      "key": null
+    },
+    {
+      "column": "order_estimated_delivery_date",
+      "type": "TIMESTAMP",
+      "nullable": false,
+      "key": null
+    }
+  ],
+  "null_counts": {
+    "order_id": 0,
+    "customer_id": 0,
+    "order_status": 0,
+    "order_purchase_timestamp": 0,
+    "order_approved_at": 160,
+    "order_delivered_carrier_date": 1783,
+    "order_delivered_customer_date": 2965,
+    "order_estimated_delivery_date": 0
+  },
+  "status_counts": {
+    "approved": 2,
+    "canceled": 625,
+    "created": 5,
+    "delivered": 96478,
+    "invoiced": 314,
+    "processing": 301,
+    "shipped": 1107,
+    "unavailable": 609
+  },
+  "timestamp_ranges": {
+    "order_purchase_timestamp": {
+      "minimum": "2016-09-04T21:15:19",
+      "maximum": "2018-10-17T17:30:18"
+    },
+    "order_approved_at": {
+      "minimum": "2016-09-15T12:16:38",
+      "maximum": "2018-09-03T17:40:06"
+    },
+    "order_delivered_carrier_date": {
+      "minimum": "2016-10-08T10:34:01",
+      "maximum": "2018-09-11T19:48:28"
+    },
+    "order_delivered_customer_date": {
+      "minimum": "2016-10-11T13:46:32",
+      "maximum": "2018-10-17T13:22:46"
+    },
+    "order_estimated_delivery_date": {
+      "minimum": "2016-09-30T00:00:00",
+      "maximum": "2018-11-12T00:00:00"
+    }
+  },
+  "chronology_violations": {
+    "approval_before_purchase": 0,
+    "carrier_handoff_before_purchase": 166,
+    "customer_delivery_before_purchase": 0,
+    "customer_delivery_before_carrier_handoff": 23,
+    "estimated_delivery_before_purchase": 0
+  },
+  "quality_flags": {
+    "delivered_without_valid_approval": 14,
+    "delivered_without_valid_carrier_handoff": 2,
+    "delivered_without_valid_customer_delivery": 8
+  },
+  "persistent_source_views": 0
+}
