@@ -1,0 +1,60 @@
+{
+  "table_name": "order_items",
+  "source_file": "olist_order_items_dataset.csv",
+  "source_sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+  "columns": [
+    "order_id",
+    "order_item_id",
+    "product_id",
+    "seller_id",
+    "shipping_limit_date",
+    "price",
+    "freight_value"
+  ],
+  "row_count": 112650,
+  "null_counts": {
+    "order_id": 0,
+    "order_item_id": 0,
+    "product_id": 0,
+    "seller_id": 0,
+    "shipping_limit_date": 0,
+    "price": 0,
+    "freight_value": 0
+  },
+  "key": {
+    "distinct_count": 112650,
+    "duplicate_rows": 0
+  },
+  "numbers": {
+    "order_item_id": {
+      "valid_count": 112650,
+      "invalid_count": 0,
+      "minimum": "1",
+      "maximum": "21",
+      "total": "134936"
+    },
+    "price": {
+      "valid_count": 112650,
+      "invalid_count": 0,
+      "minimum": "0.85",
+      "maximum": "6735.00",
+      "total": "13591643.70"
+    },
+    "freight_value": {
+      "valid_count": 112650,
+      "invalid_count": 0,
+      "minimum": "0.00",
+      "maximum": "409.68",
+      "total": "2251909.54"
+    }
+  },
+  "timestamps": {
+    "shipping_limit_date": {
+      "valid_count": 112650,
+      "invalid_count": 0,
+      "minimum": "2016-09-19T00:15:34",
+      "maximum": "2020-04-09T22:35:08"
+    }
+  },
+  "invalid_postal_prefixes": {}
+}

@@ -1,0 +1,39 @@
+{
+  "scope": "Read-only source profiling; no payments table or loader created.",
+  "source_file": "olist_order_payments_dataset.csv",
+  "source_sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+  "source_matches_acquisition_manifest": true,
+  "row_count": 103886,
+  "distinct_order_ids": 99440,
+  "distinct_valid_candidate_keys": 103886,
+  "candidate_key_duplicate_rows": 0,
+  "candidate_key_excluded_rows": 0,
+  "null_cells": 0,
+  "invalid_nonblank_numeric_cells": 0,
+  "orders_with_multiple_payment_records": 2961,
+  "maximum_payment_records_per_order": 29,
+  "all_status_payment_value_total": "16008872.12",
+  "zero_value_records": 9,
+  "zero_installment_records": 2,
+  "zero_value_records_by_payment_type": {
+    "not_defined": 3,
+    "voucher": 6
+  },
+  "independent_in_memory_duckdb_reconciliation": true,
+  "source_coverage": {
+    "payment_order_ids_without_matching_order": 0,
+    "orders_without_payments": 1,
+    "orders_without_payments_by_status": {
+      "delivered": 1
+    },
+    "policy": "Observed source coverage only; no ingestion-time payment reference enforcement yet."
+  },
+  "all_nine_original_csv_digests_unchanged": true,
+  "warehouse_bytes_unchanged": true,
+  "five_previous_profile_outputs_unchanged": true,
+  "limitations": [
+    "Repeated order IDs count payment records, not installments or necessarily different payment methods.",
+    "The source records do not provide payment dates or a full settlement/refund ledger.",
+    "Payment/item monetary reconciliation and warehouse ingestion are separate future increments."
+  ]
+}

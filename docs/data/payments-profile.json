@@ -1,0 +1,110 @@
+{
+  "source_file": "olist_order_payments_dataset.csv",
+  "source_sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+  "columns": [
+    "order_id",
+    "payment_sequential",
+    "payment_type",
+    "payment_installments",
+    "payment_value"
+  ],
+  "row_count": 103886,
+  "null_counts": {
+    "order_id": 0,
+    "payment_sequential": 0,
+    "payment_type": 0,
+    "payment_installments": 0,
+    "payment_value": 0
+  },
+  "order_ids": {
+    "distinct_count": 99440,
+    "duplicate_rows": 4446
+  },
+  "candidate_key": {
+    "distinct_count": 103886,
+    "duplicate_rows": 0
+  },
+  "candidate_key_excluded_rows": 0,
+  "orders_with_multiple_payment_records": 2961,
+  "maximum_payment_records_per_order": 29,
+  "payment_records_per_order_counts": {
+    "1": 96479,
+    "2": 2382,
+    "3": 301,
+    "4": 108,
+    "5": 52,
+    "6": 36,
+    "7": 28,
+    "8": 11,
+    "9": 9,
+    "10": 5,
+    "11": 8,
+    "12": 8,
+    "13": 3,
+    "14": 2,
+    "15": 2,
+    "19": 2,
+    "21": 1,
+    "22": 1,
+    "26": 1,
+    "29": 1
+  },
+  "payment_type_counts": {
+    "boleto": 19784,
+    "credit_card": 76795,
+    "debit_card": 1529,
+    "not_defined": 3,
+    "voucher": 5775
+  },
+  "numbers": {
+    "payment_sequential": {
+      "valid_count": 103886,
+      "invalid_count": 0,
+      "minimum": "1",
+      "maximum": "29",
+      "total": "113514"
+    },
+    "payment_installments": {
+      "valid_count": 103886,
+      "invalid_count": 0,
+      "minimum": "0",
+      "maximum": "24",
+      "total": "296423"
+    },
+    "payment_value": {
+      "valid_count": 103886,
+      "invalid_count": 0,
+      "minimum": "0.00",
+      "maximum": "13664.08",
+      "total": "16008872.12"
+    }
+  },
+  "installment_counts": {
+    "0": 2,
+    "1": 52546,
+    "2": 12413,
+    "3": 10461,
+    "4": 7098,
+    "5": 5239,
+    "6": 3920,
+    "7": 1626,
+    "8": 4268,
+    "9": 644,
+    "10": 5328,
+    "11": 23,
+    "12": 133,
+    "13": 16,
+    "14": 15,
+    "15": 74,
+    "16": 5,
+    "17": 8,
+    "18": 27,
+    "20": 17,
+    "21": 3,
+    "22": 1,
+    "23": 1,
+    "24": 18
+  },
+  "zero_value_records": 9,
+  "zero_installment_records": 2
+}

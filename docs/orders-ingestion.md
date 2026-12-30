@@ -23,6 +23,10 @@ belong in later analytical transformations.
 | `src/ai_business_analyst/data/load_orders.py` | CSV reading, normalization, transaction management, and command-line entry point. |
 | `tests/integration/test_load_orders.py` | Synthetic tests against actual temporary DuckDB databases. |
 
+CSV preparation and path protection now live in shared `csv_ingestion.py`.
+`relationships.py` checks for orders without a customer before commit when both
+tables exist. See [customer ingestion](customers-ingestion.md) for the policy.
+
 The profiler and loader share the CSV contract so their expected column names and
 timestamp format cannot drift independently. No new dependency is required.
 
@@ -90,6 +94,7 @@ BEGIN TRANSACTION
     Drop and recreate staging.orders with explicit constraints
     Insert every source record with explicit timestamp conversions
     Check that the resulting snapshot is not empty
+    Validate customer references when the customer table exists
 COMMIT
 ```
 
@@ -143,9 +148,13 @@ needed and prints this summary after a successful commit:
   "source_file": "olist_orders_dataset.csv",
   "database_path": "data/warehouse/ai_business_analyst.duckdb",
   "table_name": "staging.orders",
-  "row_count": 99441
+  "row_count": 99441,
+  "customer_references_checked": true
 }
 ```
+
+If customers has not been loaded yet, this flag is false: the reference check is
+deferred. Once both tables exist, a successful load checks references before commit.
 
 ## Inspect the warehouse in read-only mode
 
@@ -187,7 +196,7 @@ nulls, chronology anomalies, unknown statuses, reordered headers, BOM handling,
 quoted source paths, malformed records, and command execution outside the repo.
 They use only synthetic fixtures and temporary databases.
 
-The full suite has 39 passing cases. Real-data validation additionally compared
+The full suite now has 105 passing cases. Real-data validation additionally compared
 both loaded snapshots row by row, reconciled the table against the source profile,
 and checked that the original file's digest was unchanged. Package validation
 checked that the SQL resource ships with the wheel and works after installation
@@ -197,3 +206,12 @@ without processing editable-source paths or resolving new packages from the netw
 The saved real-data validation record is a point-in-time result for the inspected
 original. The loader itself prints a summary; it does not rewrite documentation
 artifacts automatically when invoked with a different source.
+
+## Extension: item and catalog references
+
+The commerce increment extends the shared check to every available relationship:
+orders/customers and items/orders/products/sellers. The checks run inside this
+loader's transaction too, so a parent reload cannot orphan existing items. The
+original orders/customer result field remains unchanged. See
+[commerce ingestion](commerce-ingestion.md) and
+[decision 0004](decisions/0004-commerce-snapshots-and-money.md) for the full policy.

@@ -8,10 +8,15 @@ against DuckDB, analyze results with Python, and present interactive charts and
 business conclusions. It will also recognize ambiguous questions and unavailable
 information.
 
-**Current stage:** Week 1, data foundation. Development tooling and an offline
-integration checks are ready. Olist's original CSVs are acquired locally, and
-99,441 typed orders are loaded into DuckDB with atomic snapshot replacement.
-Customer and item ingestion follow; natural-language query features are planned.
+**Current stage:** Data Foundation is complete for the initial six-table scope:
+customers, orders, products, sellers, items, and payments. Five reference edges,
+exact monetary aggregates, missing-data behavior, and six reference examples are
+checked. A complete rebuild matches the existing warehouse value for value.
+LLM integration is the next phase; natural-language query features remain planned.
+See the [completion checkpoint](docs/data-foundation.md).
+
+For a map of completed work, the current checkpoint, and proposed next steps, see
+the [project progress overview](docs/project-overview.md).
 
 ## Requirements
 
@@ -81,8 +86,9 @@ assistant.
 ```text
 .github/workflows/ci.yml       Continuous integration
 src/ai_business_analyst/       Installable application package
-src/ai_business_analyst/data/  Source profiling, shared contract, and orders loader
-src/ai_business_analyst/data/sql/  Packaged staging schema SQL
+src/ai_business_analyst/data/  Source profiling, contracts, and snapshot loaders
+src/ai_business_analyst/data/sql/  Packaged schemas and metric query SQL
+src/ai_business_analyst/analysis/  Typed read-only business metrics
 tests/integration/            Offline data-stack and transactional loading tests
 tests/unit/                   Profiling behavior and malformed-input tests
 tests/fixtures/               Independently created synthetic CSVs
@@ -90,6 +96,14 @@ docs/architecture.md          Application boundaries and planned workflow
 docs/data-source.md           Olist provenance, inventory, and inspection plan
 docs/data-dictionary.md       Observed file structure and orders findings
 docs/orders-ingestion.md      Typed loading walkthrough and inspection commands
+docs/customers-profiling.md   Customer source contract, findings, and commands
+docs/payments-profiling.md    Payment grain, candidate key, amounts, and coverage
+docs/customers-ingestion.md   Customer loading, references, and first business join
+docs/commerce-ingestion.md    Item/catalog contracts, loading, and reference graph
+docs/metrics.md               Monetary definition, grain, exclusions, and usage
+docs/payments-ingestion.md    Typed payment snapshots and reference protection
+docs/order-reconciliation.md Per-order comparison and missingness
+docs/data-foundation.md       Completion checkpoint, rebuild, and reference answers
 docs/data/                    Metadata, source profiles, and load validation
 docs/decisions/               Architecture decision records
 docs/project-status.md        Current milestone and next step
@@ -138,6 +152,101 @@ The real snapshot has 99,441 orders. See the
 explanation, read-only inspection commands, and synthetic test cases. The
 [validation record](docs/data/orders-load-validation.json) reconciles the loaded
 table with the inspected source profile.
+
+## Inspect the local customers CSV
+
+```bash
+./.tools/bin/uv run --locked python -m ai_business_analyst.data.profile_customers \
+  data/raw/olist_customers_dataset.csv
+```
+
+The command reports record and logical identifiers separately, blank cells,
+postal-prefix formats and leading zeroes, city-name counts, and state counts.
+It preserves the original and does not access the warehouse. See
+[customer profiling](docs/customers-profiling.md) for definitions and a small
+synthetic example. The profiler remains read-only; the separate loader below
+creates and validates the warehouse table.
+
+## Load customers and check order references
+
+```bash
+./.tools/bin/uv run --locked python -m ai_business_analyst.data.load_customers \
+  data/raw/olist_customers_dataset.csv \
+  --database data/warehouse/ai_business_analyst.duckdb
+```
+
+This replaces only `staging.customers`. It checks order references before commit
+when orders exists; the orders loader now performs the same check when customers
+exists. Either table may be loaded first, with a deferred check explicitly shown
+in the result. See [customer ingestion](docs/customers-ingestion.md) for the
+transaction policy, read-only join example, and validation evidence.
+
+## Load products, sellers, and items; compute the first metric
+
+After loading orders and customers, run these commands in order:
+
+```bash
+./.tools/bin/uv run --locked python -m ai_business_analyst.data.load_commerce \
+  products data/raw/olist_products_dataset.csv
+./.tools/bin/uv run --locked python -m ai_business_analyst.data.load_commerce \
+  sellers data/raw/olist_sellers_dataset.csv
+./.tools/bin/uv run --locked python -m ai_business_analyst.data.load_commerce \
+  order_items data/raw/olist_order_items_dataset.csv
+./.tools/bin/uv run --locked python -m ai_business_analyst.analysis.metrics
+```
+
+Items requires all three parent tables. Price and freight use `DECIMAL(18,2)`;
+extra fractional digits fail rather than being rounded. The commands retain
+previous snapshots on a failed replacement. Existing loaders also check item
+references, protecting against orphan creation on parent reloads.
+
+The metric sums item prices for delivered orders by purchase month, excluding
+freight, and prints JSON with exact monetary strings. See
+[commerce ingestion](docs/commerce-ingestion.md) for profiling and loading,
+[metric definitions](docs/metrics.md) for eligibility and limitations, and the
+[load evidence](docs/data/commerce-load-validation.json) for reconciliation.
+
+## Inspect payments before warehouse ingestion
+
+```bash
+./.tools/bin/uv run --locked python -m ai_business_analyst.data.profile_payments \
+  data/raw/olist_order_payments_dataset.csv
+```
+
+This prints aggregate observations without opening the warehouse. It distinguishes
+payment records, repeated order IDs, candidate-key duplicates, and installment
+counts, and reports exact monetary summaries. The original source has one
+delivered order without payment records; missing data must remain distinct from
+a recorded zero amount. See [payment profiling](docs/payments-profiling.md).
+The payment snapshot is now implemented separately; see
+[payment ingestion](docs/payments-ingestion.md).
+
+## Rebuild and verify the complete foundation
+
+Choose a new target path; the builder refuses to overwrite an existing file:
+
+```bash
+./.tools/bin/uv run --locked python -m ai_business_analyst.data.build_warehouse \
+  --raw-directory data/raw --database data/warehouse/rebuilt.duckdb
+./.tools/bin/uv run --locked python -m ai_business_analyst.analysis.reference_questions \
+  --database data/warehouse/rebuilt.duckdb \
+  --expected docs/data/reference-answers.json
+```
+
+To load payments into an existing orders warehouse, or print the comparison:
+
+```bash
+./.tools/bin/uv run --locked python -m ai_business_analyst.data.load_payments \
+  data/raw/olist_order_payments_dataset.csv
+./.tools/bin/uv run --locked python -m ai_business_analyst.analysis.reconciliation
+```
+
+The comparison aggregates each child table per order before joining. Missing
+amounts stay NULL, recorded zeroes stay zero, and differences remain diagnostic.
+See [reconciliation](docs/order-reconciliation.md) and
+[reference definitions](docs/data-foundation.md). The current offline suite has
+247 tests. Saved real-data evidence is in
+[foundation validation](docs/data/data-foundation-validation.json).
 
 ## Development roadmap
 

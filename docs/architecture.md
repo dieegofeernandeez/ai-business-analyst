@@ -10,6 +10,28 @@ and profiled orders. A typed orders snapshot is now loaded atomically into
 [data dictionary](data-dictionary.md), and [orders ingestion](orders-ingestion.md).
 Product features will be implemented incrementally after this foundation.
 
+Customers is now loaded with its own contract and schema, sharing CSV preparation
+with orders. Both loaders check order-to-customer references before commit when
+both tables exist. See [customer ingestion](customers-ingestion.md) and
+[decision 0003](decisions/0003-customer-reference-validation.md).
+
+Products, sellers, and items are now loaded through explicit contracts and
+packaged schemas. Every loader validates all available reference edges before
+commit, including on parent reloads. Items requires its three parent tables.
+The analysis module runs a fixed delivered-item-value query read-only and returns
+Pydantic records with exact Decimal money. See
+[commerce ingestion](commerce-ingestion.md), [metrics](metrics.md), and
+[decision 0004](decisions/0004-commerce-snapshots-and-money.md).
+
+Data Foundation is now complete for the initial six-table scope. Payments has
+its own typed transactional loader; every loader checks all five available
+reference edges. The analysis layer independently aggregates items and payments
+per order, preserving missing amounts and exact differences. A new-file builder
+and six reference examples make reconstruction and expected results reproducible.
+See [completion](data-foundation.md), [payment ingestion](payments-ingestion.md),
+[reconciliation](order-reconciliation.md), and
+[decision 0005](decisions/0005-foundation-completion.md). LLM integration is next.
+
 ## Application boundaries
 
 Use a modular monolith: one repository and one Python package, with modules added
@@ -41,12 +63,17 @@ UI calls the API; business logic belongs in reusable application modules.
 
 Original CSVs are now stored locally in ignored `data/raw/`, with aggregate
 inspection artifacts tracked under `docs/data/`. The ignored warehouse at
-`data/warehouse/ai_business_analyst.duckdb` contains the typed orders snapshot.
+`data/warehouse/ai_business_analyst.duckdb` contains typed orders, customers,
+products, sellers, order-item, and payment snapshots.
 Its types and constraints come from packaged SQL; the source contract is shared
 between profiling and ingestion. Full snapshot replacement runs inside one
 transaction, retaining an existing valid snapshot on failure and preserving
 source anomalies. See [decision 0002](decisions/0002-orders-snapshot-ingestion.md).
-Cross-table ingestion and business metric definitions are subsequent increments.
+A shared allowlisted contract handles the three commerce sources; each has its
+own explicit SQL schema. Ingestion-time checks protect five reference edges,
+including payments/orders.
+The first metric groups delivered item price by purchase month without freight.
+It is a packaged query, not a physical mart or a general query execution service.
 
 ## Future question workflow
 
@@ -70,8 +97,9 @@ The initial setup contains no LLM, query validator, API, or UI implementation.
 
 Default tests must run offline without API credentials or the full dataset.
 The initial integration check validates the data dependency stack on Python 3.14.
-Data loading tests will later use synthetic fixtures with hand-calculated totals,
-including joins across different grains.
+Data loading tests use synthetic fixtures with hand-calculated totals, typed
+values, rollback, and relationship checks. The first metric tests distinguish
+order counts from item counts and preserve exact monetary totals.
 
 Live model evaluations will be explicit and bounded. Model selection and free-tier
 availability will be checked during integration. Paid services require explicit
@@ -81,3 +109,6 @@ authorization.
 
 See [0001: Project foundation](decisions/0001-project-foundation.md).
 See [0002: Orders snapshot ingestion](decisions/0002-orders-snapshot-ingestion.md).
+
+See [0003: Customer references](decisions/0003-customer-reference-validation.md).
+See [0004: Commerce and money](decisions/0004-commerce-snapshots-and-money.md).

@@ -1,0 +1,42 @@
+[
+  {
+    "comparison_status": "different",
+    "order_count": 576,
+    "item_count": 1489,
+    "payment_record_count": 605,
+    "item_value": "118805.95",
+    "freight_value": "25543.01",
+    "payment_value": "147219.35",
+    "payment_minus_items_and_freight": "2870.39"
+  },
+  {
+    "comparison_status": "matched",
+    "order_count": 98089,
+    "item_count": 111158,
+    "payment_record_count": 102451,
+    "item_value": "13472702.78",
+    "freight_value": "2226358.04",
+    "payment_value": "15699060.82",
+    "payment_minus_items_and_freight": "0.00"
+  },
+  {
+    "comparison_status": "missing_items",
+    "order_count": 775,
+    "item_count": 0,
+    "payment_record_count": 830,
+    "item_value": null,
+    "freight_value": null,
+    "payment_value": "162591.95",
+    "payment_minus_items_and_freight": null
+  },
+  {
+    "comparison_status": "missing_payments",
+    "order_count": 1,
+    "item_count": 3,
+    "payment_record_count": 0,
+    "item_value": "134.97",
+    "freight_value": "8.49",
+    "payment_value": null,
+    "payment_minus_items_and_freight": null
+  }
+]

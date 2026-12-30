@@ -1,0 +1,140 @@
+[
+  {
+    "purchase_month": "2016-09-01",
+    "order_count": 1,
+    "item_count": 3,
+    "item_value": "134.97"
+  },
+  {
+    "purchase_month": "2016-10-01",
+    "order_count": 265,
+    "item_count": 313,
+    "item_value": "40325.11"
+  },
+  {
+    "purchase_month": "2016-12-01",
+    "order_count": 1,
+    "item_count": 1,
+    "item_value": "10.90"
+  },
+  {
+    "purchase_month": "2017-01-01",
+    "order_count": 750,
+    "item_count": 913,
+    "item_value": "111798.36"
+  },
+  {
+    "purchase_month": "2017-02-01",
+    "order_count": 1653,
+    "item_count": 1858,
+    "item_value": "234223.40"
+  },
+  {
+    "purchase_month": "2017-03-01",
+    "order_count": 2546,
+    "item_count": 2897,
+    "item_value": "359198.85"
+  },
+  {
+    "purchase_month": "2017-04-01",
+    "order_count": 2303,
+    "item_count": 2569,
+    "item_value": "340669.68"
+  },
+  {
+    "purchase_month": "2017-05-01",
+    "order_count": 3546,
+    "item_count": 4004,
+    "item_value": "489338.25"
+  },
+  {
+    "purchase_month": "2017-06-01",
+    "order_count": 3135,
+    "item_count": 3489,
+    "item_value": "421923.37"
+  },
+  {
+    "purchase_month": "2017-07-01",
+    "order_count": 3872,
+    "item_count": 4416,
+    "item_value": "481604.52"
+  },
+  {
+    "purchase_month": "2017-08-01",
+    "order_count": 4193,
+    "item_count": 4797,
+    "item_value": "554699.70"
+  },
+  {
+    "purchase_month": "2017-09-01",
+    "order_count": 4150,
+    "item_count": 4737,
+    "item_value": "607399.67"
+  },
+  {
+    "purchase_month": "2017-10-01",
+    "order_count": 4478,
+    "item_count": 5214,
+    "item_value": "648247.65"
+  },
+  {
+    "purchase_month": "2017-11-01",
+    "order_count": 7289,
+    "item_count": 8475,
+    "item_value": "987765.37"
+  },
+  {
+    "purchase_month": "2017-12-01",
+    "order_count": 5513,
+    "item_count": 6187,
+    "item_value": "726033.19"
+  },
+  {
+    "purchase_month": "2018-01-01",
+    "order_count": 7069,
+    "item_count": 8037,
+    "item_value": "924645.00"
+  },
+  {
+    "purchase_month": "2018-02-01",
+    "order_count": 6555,
+    "item_count": 7518,
+    "item_value": "826437.13"
+  },
+  {
+    "purchase_month": "2018-03-01",
+    "order_count": 7003,
+    "item_count": 8017,
+    "item_value": "953356.25"
+  },
+  {
+    "purchase_month": "2018-04-01",
+    "order_count": 6798,
+    "item_count": 7827,
+    "item_value": "973534.09"
+  },
+  {
+    "purchase_month": "2018-05-01",
+    "order_count": 6749,
+    "item_count": 7810,
+    "item_value": "977544.69"
+  },
+  {
+    "purchase_month": "2018-06-01",
+    "order_count": 6099,
+    "item_count": 7010,
+    "item_value": "856077.86"
+  },
+  {
+    "purchase_month": "2018-07-01",
+    "order_count": 6159,
+    "item_count": 6963,
+    "item_value": "867953.46"
+  },
+  {
+    "purchase_month": "2018-08-01",
+    "order_count": 6351,
+    "item_count": 7142,
+    "item_value": "838576.64"
+  }
+]

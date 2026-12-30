@@ -1,0 +1,189 @@
+{
+  "verified_on": "2026-12-30",
+  "database_path": "data/warehouse/ai_business_analyst.duckdb",
+  "sources": {
+    "customers": {
+      "file": "olist_customers_dataset.csv",
+      "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "unchanged": true
+    },
+    "orders": {
+      "file": "olist_orders_dataset.csv",
+      "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "unchanged": true
+    }
+  },
+  "customer_count": 99441,
+  "distinct_customer_ids": 99441,
+  "distinct_logical_customer_ids": 96096,
+  "records_with_leading_zero_prefix": 23995,
+  "invalid_postal_prefixes": 0,
+  "null_counts": {
+    "customer_id": 0,
+    "customer_unique_id": 0,
+    "customer_zip_code_prefix": 0,
+    "customer_city": 0,
+    "customer_state": 0
+  },
+  "order_count": 99441,
+  "orphan_orders": 0,
+  "joined_rows": 99441,
+  "distinct_joined_order_ids": 99441,
+  "customers_equal_original_csv": true,
+  "both_snapshots_unchanged_after_customer_reload": true,
+  "both_snapshots_unchanged_after_orders_reload": true,
+  "customer_reload_summary": {
+    "source_file": "olist_customers_dataset.csv",
+    "database_path": "data/warehouse/ai_business_analyst.duckdb",
+    "table_name": "staging.customers",
+    "row_count": 99441,
+    "order_references_checked": true
+  },
+  "orders_reload_summary": {
+    "source_file": "olist_orders_dataset.csv",
+    "database_path": "data/warehouse/ai_business_analyst.duckdb",
+    "table_name": "staging.orders",
+    "row_count": 99441,
+    "customer_references_checked": true
+  },
+  "reference_policy": "Pipeline checks before commit when both tables exist; not a persistent foreign key.",
+  "geographic_order_counts": [
+    {
+      "customer_state": "SP",
+      "all_status_orders": 41746,
+      "delivered_status_orders": 40501
+    },
+    {
+      "customer_state": "RJ",
+      "all_status_orders": 12852,
+      "delivered_status_orders": 12350
+    },
+    {
+      "customer_state": "MG",
+      "all_status_orders": 11635,
+      "delivered_status_orders": 11354
+    },
+    {
+      "customer_state": "RS",
+      "all_status_orders": 5466,
+      "delivered_status_orders": 5345
+    },
+    {
+      "customer_state": "PR",
+      "all_status_orders": 5045,
+      "delivered_status_orders": 4923
+    },
+    {
+      "customer_state": "SC",
+      "all_status_orders": 3637,
+      "delivered_status_orders": 3546
+    },
+    {
+      "customer_state": "BA",
+      "all_status_orders": 3380,
+      "delivered_status_orders": 3256
+    },
+    {
+      "customer_state": "DF",
+      "all_status_orders": 2140,
+      "delivered_status_orders": 2080
+    },
+    {
+      "customer_state": "ES",
+      "all_status_orders": 2033,
+      "delivered_status_orders": 1995
+    },
+    {
+      "customer_state": "GO",
+      "all_status_orders": 2020,
+      "delivered_status_orders": 1957
+    },
+    {
+      "customer_state": "PE",
+      "all_status_orders": 1652,
+      "delivered_status_orders": 1593
+    },
+    {
+      "customer_state": "CE",
+      "all_status_orders": 1336,
+      "delivered_status_orders": 1279
+    },
+    {
+      "customer_state": "PA",
+      "all_status_orders": 975,
+      "delivered_status_orders": 946
+    },
+    {
+      "customer_state": "MT",
+      "all_status_orders": 907,
+      "delivered_status_orders": 886
+    },
+    {
+      "customer_state": "MA",
+      "all_status_orders": 747,
+      "delivered_status_orders": 717
+    },
+    {
+      "customer_state": "MS",
+      "all_status_orders": 715,
+      "delivered_status_orders": 701
+    },
+    {
+      "customer_state": "PB",
+      "all_status_orders": 536,
+      "delivered_status_orders": 517
+    },
+    {
+      "customer_state": "PI",
+      "all_status_orders": 495,
+      "delivered_status_orders": 476
+    },
+    {
+      "customer_state": "RN",
+      "all_status_orders": 485,
+      "delivered_status_orders": 474
+    },
+    {
+      "customer_state": "AL",
+      "all_status_orders": 413,
+      "delivered_status_orders": 397
+    },
+    {
+      "customer_state": "SE",
+      "all_status_orders": 350,
+      "delivered_status_orders": 335
+    },
+    {
+      "customer_state": "TO",
+      "all_status_orders": 280,
+      "delivered_status_orders": 274
+    },
+    {
+      "customer_state": "RO",
+      "all_status_orders": 253,
+      "delivered_status_orders": 243
+    },
+    {
+      "customer_state": "AM",
+      "all_status_orders": 148,
+      "delivered_status_orders": 145
+    },
+    {
+      "customer_state": "AC",
+      "all_status_orders": 81,
+      "delivered_status_orders": 80
+    },
+    {
+      "customer_state": "AP",
+      "all_status_orders": 68,
+      "delivered_status_orders": 67
+    },
+    {
+      "customer_state": "RR",
+      "all_status_orders": 46,
+      "delivered_status_orders": 41
+    }
+  ],
+  "delivered_definition": "order_status = 'delivered'; missing delivery timestamps are not excluded from this status count.",
+  "persistent_source_views": 0
+}

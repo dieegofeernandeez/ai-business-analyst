@@ -1,0 +1,69 @@
+{
+  "source_file": "olist_customers_dataset.csv",
+  "source_sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+  "columns": [
+    "customer_id",
+    "customer_unique_id",
+    "customer_zip_code_prefix",
+    "customer_city",
+    "customer_state"
+  ],
+  "row_count": 99441,
+  "null_counts": {
+    "customer_id": 0,
+    "customer_unique_id": 0,
+    "customer_zip_code_prefix": 0,
+    "customer_city": 0,
+    "customer_state": 0
+  },
+  "identifiers": {
+    "customer_id": {
+      "distinct_count": 99441,
+      "duplicate_rows": 0
+    },
+    "customer_unique_id": {
+      "distinct_count": 96096,
+      "duplicate_rows": 3345
+    }
+  },
+  "logical_customers_with_multiple_records": 2997,
+  "maximum_records_per_logical_customer": 17,
+  "postal_prefixes": {
+    "valid_count": 99441,
+    "invalid_count": 0,
+    "length_counts": {
+      "5": 99441
+    },
+    "leading_zero_count": 23995
+  },
+  "distinct_city_names": 4119,
+  "state_counts": {
+    "AC": 81,
+    "AL": 413,
+    "AM": 148,
+    "AP": 68,
+    "BA": 3380,
+    "CE": 1336,
+    "DF": 2140,
+    "ES": 2033,
+    "GO": 2020,
+    "MA": 747,
+    "MG": 11635,
+    "MS": 715,
+    "MT": 907,
+    "PA": 975,
+    "PB": 536,
+    "PE": 1652,
+    "PI": 495,
+    "PR": 5045,
+    "RJ": 12852,
+    "RN": 485,
+    "RO": 253,
+    "RR": 46,
+    "RS": 5466,
+    "SC": 3637,
+    "SE": 350,
+    "SP": 41746,
+    "TO": 280
+  }
+}

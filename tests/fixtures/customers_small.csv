@@ -1,0 +1,4 @@
+customer_id,customer_unique_id,customer_zip_code_prefix,customer_city,customer_state
+customer-001,logical-001,01234,São Paulo,SP
+customer-002,logical-001,54321,Recife,PE
+customer-003,logical-002,00123,Campinas,SP

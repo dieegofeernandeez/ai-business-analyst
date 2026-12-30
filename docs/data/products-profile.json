@@ -1,0 +1,85 @@
+{
+  "table_name": "products",
+  "source_file": "olist_products_dataset.csv",
+  "source_sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+  "columns": [
+    "product_id",
+    "product_category_name",
+    "product_name_lenght",
+    "product_description_lenght",
+    "product_photos_qty",
+    "product_weight_g",
+    "product_length_cm",
+    "product_height_cm",
+    "product_width_cm"
+  ],
+  "row_count": 32951,
+  "null_counts": {
+    "product_id": 0,
+    "product_category_name": 610,
+    "product_name_lenght": 610,
+    "product_description_lenght": 610,
+    "product_photos_qty": 610,
+    "product_weight_g": 2,
+    "product_length_cm": 2,
+    "product_height_cm": 2,
+    "product_width_cm": 2
+  },
+  "key": {
+    "distinct_count": 32951,
+    "duplicate_rows": 0
+  },
+  "numbers": {
+    "product_name_lenght": {
+      "valid_count": 32341,
+      "invalid_count": 0,
+      "minimum": "5",
+      "maximum": "76",
+      "total": "1567793"
+    },
+    "product_description_lenght": {
+      "valid_count": 32341,
+      "invalid_count": 0,
+      "minimum": "4",
+      "maximum": "3992",
+      "total": "24950929"
+    },
+    "product_photos_qty": {
+      "valid_count": 32341,
+      "invalid_count": 0,
+      "minimum": "1",
+      "maximum": "20",
+      "total": "70794"
+    },
+    "product_weight_g": {
+      "valid_count": 32949,
+      "invalid_count": 0,
+      "minimum": "0",
+      "maximum": "40425",
+      "total": "75007492"
+    },
+    "product_length_cm": {
+      "valid_count": 32949,
+      "invalid_count": 0,
+      "minimum": "7",
+      "maximum": "105",
+      "total": "1015326"
+    },
+    "product_height_cm": {
+      "valid_count": 32949,
+      "invalid_count": 0,
+      "minimum": "2",
+      "maximum": "105",
+      "total": "558079"
+    },
+    "product_width_cm": {
+      "valid_count": 32949,
+      "invalid_count": 0,
+      "minimum": "6",
+      "maximum": "118",
+      "total": "764309"
+    }
+  },
+  "timestamps": {},
+  "invalid_postal_prefixes": {}
+}

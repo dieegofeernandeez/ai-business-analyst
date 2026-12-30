@@ -1,0 +1,41 @@
+{
+  "scope": "Data Foundation exit for six-table static Olist version-2 scope",
+  "table_counts": {
+    "customers": 99441,
+    "orders": 99441,
+    "order_items": 112650,
+    "order_payments": 103886,
+    "products": 32951,
+    "sellers": 3095
+  },
+  "reference_checks": {
+    "payments_orders": true,
+    "orders_customers": true,
+    "items_orders": true,
+    "items_products": true,
+    "items_sellers": true
+  },
+  "payment_source_matches_every_typed_value": true,
+  "prior_five_snapshots_preserved": true,
+  "all_six_reload_paths_repeatable": true,
+  "fresh_six_table_rebuild_matches_every_value": true,
+  "all_nine_original_csv_digests_unchanged": true,
+  "per_order_csv_decimal_reconciliation_count": 99441,
+  "reference_question_count": 6,
+  "answerable_reference_questions": 5,
+  "authored_insufficient_data_examples": 1,
+  "all_five_sql_answers_independently_reconciled": true,
+  "previous_monthly_metric_unchanged": true,
+  "reconciliation_counts": {
+    "different": 576,
+    "matched": 98089,
+    "missing_items": 775,
+    "missing_payments": 1
+  },
+  "limitations": [
+    "Exact differences report recorded amounts, not proven refund/fraud/settlement causes.",
+    "Queries are fixed trusted resources; generated SQL policy and LLM integration remain future phases.",
+    "Ingestion is sequential for one static version; no coordinated reload of differing source versions.",
+    "Reference snapshots are specific to these source digests and metric definitions."
+  ]
+}

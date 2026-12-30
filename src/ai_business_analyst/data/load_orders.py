@@ -8,16 +8,16 @@ from pathlib import Path
 import duckdb
 from pydantic import BaseModel
 
+from ai_business_analyst.data.csv_ingestion import (
+    read_normalized_csv,
+    resolve_ingestion_paths,
+)
 from ai_business_analyst.data.orders_schema import (
-    ORDER_COLUMNS,
     TIMESTAMP_COLUMNS,
     TIMESTAMP_FORMAT,
     validate_order_columns,
 )
-
-# Match whitespace-only cells consistently with Python str.strip(), including
-# Unicode separators and the control characters that Python considers whitespace.
-_BLANK_PATTERN = r"[\s\p{Z}\x{000B}\x{0085}\x{001C}-\x{001F}]*"
+from ai_business_analyst.data.relationships import validate_order_customer_references
 
 _INSERT_ORDERS = """
     INSERT INTO staging.orders (
@@ -45,6 +45,7 @@ class OrdersLoadResult(BaseModel):
     database_path: str
     table_name: str = "staging.orders"
     row_count: int
+    customer_references_checked: bool
 
 
 def load_orders(csv_path: Path, database_path: Path) -> OrdersLoadResult:
@@ -58,12 +59,7 @@ def load_orders(csv_path: Path, database_path: Path) -> OrdersLoadResult:
     with csv_path.open(encoding="utf-8-sig", newline="") as source:
         columns = validate_order_columns(next(csv.reader(source, strict=True), None))
 
-    source_path = csv_path.resolve()
-    target_path = database_path.resolve()
-    if source_path == target_path or (
-        target_path.exists() and source_path.samefile(target_path)
-    ):
-        raise ValueError("Source CSV and database must be different files.")
+    source_path, target_path = resolve_ingestion_paths(csv_path, database_path)
 
     schema_sql = (
         files("ai_business_analyst.data")
@@ -75,29 +71,8 @@ def load_orders(csv_path: Path, database_path: Path) -> OrdersLoadResult:
     with duckdb.connect(str(target_path)) as connection:
         connection.execute("BEGIN TRANSACTION")
         try:
-            incoming = connection.read_csv(
-                str(source_path),
-                header=True,
-                auto_detect=False,
-                columns=dict.fromkeys(columns, "VARCHAR"),
-                delimiter=",",
-                quotechar='"',
-                escapechar='"',
-                na_values="",
-                null_padding=False,
-                strict_mode=True,
-                ignore_errors=False,
-            )
-            # Only application-owned column names and the fixed blank pattern are
-            # interpolated. Source paths and CSV values never become SQL text.
-            normalized = incoming.project(
-                ", ".join(
-                    f"CASE WHEN regexp_full_match({column}, '{_BLANK_PATTERN}') "
-                    f"THEN NULL ELSE {column} END AS {column}"
-                    for column in ORDER_COLUMNS
-                )
-            )
-            connection.register("_incoming_orders", normalized)
+            incoming = read_normalized_csv(connection, source_path, columns)
+            connection.register("_incoming_orders", incoming)
             connection.execute(schema_sql)
             connection.execute(
                 _INSERT_ORDERS, [TIMESTAMP_FORMAT] * len(TIMESTAMP_COLUMNS)
@@ -108,10 +83,12 @@ def load_orders(csv_path: Path, database_path: Path) -> OrdersLoadResult:
                 raise ValueError(
                     "Orders CSV has no data records; snapshot not replaced."
                 )
+            references_checked = validate_order_customer_references(connection)
             result = OrdersLoadResult(
                 source_file=csv_path.name,
                 database_path=str(database_path),
                 row_count=row[0],
+                customer_references_checked=references_checked,
             )
             connection.execute("COMMIT")
         except Exception:

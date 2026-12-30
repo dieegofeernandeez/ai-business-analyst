@@ -1,0 +1,48 @@
+{
+  "verified_on": "2026-12-30",
+  "database": "data/warehouse/ai_business_analyst.duckdb",
+  "table_counts": {
+    "customers": 99441,
+    "orders": 99441,
+    "order_items": 112650,
+    "products": 32951,
+    "sellers": 3095
+  },
+  "source_sha256": {
+    "products": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+    "sellers": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+    "order_items": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279"
+  },
+  "every_source_value_matches_typed_snapshot": true,
+  "orders_and_customers_preserved": true,
+  "all_nine_original_csv_digests_unchanged": true,
+  "orders_and_customers_profiles_unchanged": true,
+  "repeated_loads_preserve_all_five_snapshots": true,
+  "reference_checks": {
+    "orders_customers": true,
+    "items_orders": true,
+    "items_products": true,
+    "items_sellers": true
+  },
+  "full_catalog_join_item_rows": 112650,
+  "orders_without_items": 775,
+  "delivered_orders_without_items": 0,
+  "all_status_item_price_total": "13591643.70",
+  "all_status_freight_total": "2251909.54",
+  "metric": {
+    "definition": "Sum item price for delivered-status orders, grouped by purchase month; freight excluded.",
+    "month_count": 23,
+    "first_month": "2016-09-01",
+    "last_month": "2018-08-01",
+    "order_count": 96478,
+    "item_count": 110197,
+    "item_value": "13221498.11",
+    "independent_csv_decimal_reconciliation": true,
+    "currency": "Source monetary units; no currency field or foreign-exchange conversion."
+  },
+  "limitations": [
+    "Ingestion-time reference checks do not protect manual SQL writes.",
+    "Only the current static source version was loaded; multi-table version changes need coordinated loading.",
+    "Item value is not profit or recognized accounting revenue."
+  ]
+}

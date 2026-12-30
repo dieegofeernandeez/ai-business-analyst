@@ -15,6 +15,7 @@ from ai_business_analyst.data.orders_schema import (
     TIMESTAMP_FORMAT,
     validate_order_columns,
 )
+from ai_business_analyst.data.profile_types import IdentifierProfile, TimestampProfile
 
 CHRONOLOGY_RULES = {
     "approval_before_purchase": ("order_approved_at", "order_purchase_timestamp"),
@@ -40,22 +41,6 @@ DELIVERED_DATE_CHECKS = {
     "delivered_without_valid_carrier_handoff": "order_delivered_carrier_date",
     "delivered_without_valid_customer_delivery": "order_delivered_customer_date",
 }
-
-
-class IdentifierProfile(BaseModel):
-    """Count distinct nonblank identifiers and repeats beyond their first occurrence."""
-
-    distinct_count: int
-    duplicate_rows: int
-
-
-class TimestampProfile(BaseModel):
-    """Summarize nonblank timestamp parsing; blanks are counted separately."""
-
-    valid_count: int = 0
-    invalid_count: int = 0
-    minimum: datetime | None = None
-    maximum: datetime | None = None
 
 
 class OrdersProfile(BaseModel):

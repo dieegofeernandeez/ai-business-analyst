@@ -1,0 +1,27 @@
+{
+  "table_name": "sellers",
+  "source_file": "olist_sellers_dataset.csv",
+  "source_sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+  "columns": [
+    "seller_id",
+    "seller_zip_code_prefix",
+    "seller_city",
+    "seller_state"
+  ],
+  "row_count": 3095,
+  "null_counts": {
+    "seller_id": 0,
+    "seller_zip_code_prefix": 0,
+    "seller_city": 0,
+    "seller_state": 0
+  },
+  "key": {
+    "distinct_count": 3095,
+    "duplicate_rows": 0
+  },
+  "numbers": {},
+  "timestamps": {},
+  "invalid_postal_prefixes": {
+    "seller_zip_code_prefix": 0
+  }
+}

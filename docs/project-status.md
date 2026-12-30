@@ -1,10 +1,16 @@
 # Project status
 
+For the concise milestone map, current capabilities, and proposed next increments,
+see the [project overview](project-overview.md). Keep both documents aligned when
+the implementation checkpoint changes.
+
 ## Active milestone
 
-Week 1: typed orders ingestion, explicitly requested by the user on 2026-12-28.
-Initial setup, source acquisition, profiling, and the dataset walkthrough are
-complete. The first typed snapshot and its validation are now complete.
+Data Foundation is complete for the initial six-table Olist version-2 scope.
+The user explicitly authorized all remaining foundation blocks: payment loading,
+per-order monetary comparison, reference questions, and complete reconstruction.
+LLM integration is next and has not been implemented. See the
+[completion checkpoint](data-foundation.md) for scope, commands, and limits.
 
 The authorized setup includes package scaffolding, project-local uv, an isolated
 environment, a dependency lock, project instructions, Ruff/Pytest configuration,
@@ -12,8 +18,138 @@ documentation, and a CI workflow. Commits and pushes require separate explicit
 authorization.
 
 The original archive, nine CSVs, and generated warehouse are local and ignored by
-Git. `staging.orders` contains 99,441 typed records. Customer and item ingestion
-are next; commits and pushes still require separate explicit authorization.
+Git. Orders and customers each contain 99,441 typed records. Products has 32,951,
+sellers 3,095, items 112,650, and payments 103,886. All five reference edges
+pass; per-order aggregation avoids item/payment join fan-out. Commits and pushes
+still require separate explicit authorization.
+
+## Data Foundation completion
+
+- Added explicit payment SQL and load_payments.py: required fields, composite
+  positive-sequence key, nonnegative installments, exact cents, preserved zeroes
+  and source labels, strict CSV handling, transactional replacement and rollback.
+- Extended all loader reference checks with payments/orders, including protection
+  when an order with payments but no items is removed during parent reload.
+- Added fixed per-order item/payment aggregation with nullable monetary results
+  and exact comparison categories, plus a read-only grouped CLI.
+- Added six reference questions: five trusted SQL answers and one authored
+  insufficient-data example. Exact expected results can be verified without an
+  API, and expected JSON is never treated as executable SQL.
+- Added a complete new-file builder: private same-filesystem candidate, six loads
+  in dependency order, full graph checks, atomic non-overwriting publication,
+  cleanup on failure, and protection against a competing output file.
+- Added 31 integration cases. Full suite: 247 passing offline tests; Ruff passes.
+- Loaded actual payments and compared every typed value with CSV conversion.
+  Preserved the five earlier snapshots, reloaded all six sources, and compared
+  every row after complete fresh reconstruction. All nine raw digests match.
+- Independently reconciled all 99,441 per-order outputs and all five SQL reference
+  answers using CSV and Decimal. Earlier monthly metric output is unchanged.
+- Observed 98,089 exact matches, 576 differences, 775 missing-item orders, and one
+  missing-payment order. Differences are diagnostic, not inferred business causes.
+- Added foundation evidence, reconciliation summary, and reference answers under
+  docs/data/. Updated dictionary, overview, architecture, commands, and decision 0005.
+- No new dependencies, global configuration, paid services, commits, or pushes.
+
+## Payment source profiling (previous checkpoint)
+
+- Added payments_schema.py for the five-field source structure and
+  profile_payments.py for aggregate-only source inspection and CLI output.
+- Added a four-record synthetic fixture and 49 cases covering payment grain,
+  installments, blanks, exact numeric formats/ranges, typed-key duplicates,
+  preserved labels, malformed sources, and CLI use outside the repository.
+- Extracted existing numeric constants to numeric_contracts.py and NumericProfile
+  to profile_types.py for reuse. All five previous saved profile outputs are
+  identical when regenerated; commerce behavior and JSON reports are unchanged.
+- Observed 103,886 records for 99,440 orders, unique valid candidate keys,
+  no blank cells, and no invalid nonblank numeric values. There are 2,961 orders
+  with multiple payment records, a maximum of 29 records per order, nine zero
+  amounts, and two zero-installment records. Values and labels remain preserved.
+- Reconciled counts, keys, numeric summaries, methods, and distributions with
+  independent in-memory DuckDB queries. Total across all payment records and
+  statuses is exact 16,008,872.12 in source monetary units.
+- Compared source coverage: zero unmatched payment order IDs, and one delivered
+  order without payment records. This is an observed gap, not an imputed zero or
+  a permanent reference constraint.
+- Saved payments-profile.json and payments-profile-validation.json, added
+  payments-profiling.md, and updated the overview and data dictionary.
+- Verified all nine source digests and warehouse bytes are unchanged. No payment
+  table, loader, reconciliation metric, LLM workflow, or new dependency was added.
+- Full offline suite: 216 passing tests. Ruff and locked synchronization pass;
+  source/wheel contents and installed-wheel payment profiling pass. The isolated
+  wheel check also loads/profiles the five earlier synthetic tables and returns
+  the exact 0.30 metric using the extracted shared numeric rules.
+
+## Commerce snapshots and first monetary metric
+
+- Added fixed source contracts, a shared three-table profiler and loader, and
+  explicit packaged SQL schemas for products, sellers, and order items.
+- Profiled composite keys, blanks, exact numeric summaries, date formats, and
+  seller postal formats. Profile digests match the acquisition manifest.
+- Loaded products and sellers before items. Enforced the item composite key,
+  nullable integral product metadata, five-digit seller prefixes, and exact
+  nonnegative DECIMAL(18,2) price and freight without rounding extra digits.
+- Extended relationship checks to every available edge in every loader, protecting
+  item references on child and parent reloads. Items requires its three parent
+  tables. Absent endpoints remain explicitly deferred during other bootstrap loads.
+- Moved TimestampProfile to the shared profile-types module. Both previously saved
+  orders and customers reports remain identical when regenerated.
+- Added a fixed read-only monthly delivered-item-value query and typed analysis
+  function/CLI. It uses purchase month and excludes freight; monetary JSON uses
+  strings. It is not a general query endpoint or accounting revenue calculation.
+- Compared every newly loaded value with standard-library CSV parsing and explicit
+  conversions. Reloaded each new source and compared all five snapshots exactly.
+  Existing orders/customers and all nine raw CSV digests remain unchanged.
+- Verified zero orphans, 112,650 rows after the full item/catalog join, 775 orders
+  without items, and zero delivered orders without items.
+- Reconciled all 23 monthly results independently using CSV and Decimal: 96,478
+  delivered orders, 110,197 items, and 13,221,498.11 in source monetary units.
+- Saved three aggregate profiles, commerce-load-validation.json, and the monthly
+  result under docs/data/. Added commerce-ingestion.md, metrics.md, and decision 0004.
+- No new dependencies, global configuration, commits, or pushes were introduced.
+
+## Customer ingestion and references
+
+- Added explicit customer schema SQL and a transactional loader preserving text,
+  leading zeroes, and repeated logical identities. Required values, duplicate
+  record IDs, malformed sources, empty snapshots, and invalid postal formats fail.
+- Shared CSV preparation and path protection with orders via csv_ingestion.py.
+- Added reference validation before commit in both loaders. Missing counterpart
+  tables defer the check explicitly; successful two-table loads check zero orphans.
+- Added 27 customer-load integration cases and ten cross-table cases covering
+  rollback in either direction, bootstrap, repeated loads, and valid unused parents.
+- Loaded the actual customer CSV and reloaded both sources. Every row and value
+  was retained, customer rows match the original CSV, and source bytes are unchanged.
+- Verified 99,441 customers, 99,441 orders, zero orphans, and 99,441 joined rows.
+  Delivered-status geographic groups reconcile to 96,478 orders.
+- Saved docs/data/customers-load-validation.json and documented the workflow in
+  docs/customers-ingestion.md and decision 0003.
+- These are ingestion-time checks, not permanent foreign keys. Manual SQL writes
+  and coordinated multi-table version changes require separate handling.
+- No dependency or global configuration was added; no commits or pushes were
+  performed by the assistant.
+
+## Customer contract and profiling
+
+- Added customers_schema.py with the five expected source columns and header
+  validation shared with subsequent customer ingestion.
+- Added a read-only customer profiler and CLI. It reports nulls, identifier
+  cardinalities, logical-identifier repetition, postal formats, leading zeroes,
+  city-name counts, and state counts without exposing source rows or identifiers.
+- Moved the existing IdentifierProfile model into profile_types.py for reuse by
+  both profilers. The real orders profile remains identical after this refactor.
+- Added a three-record synthetic customer fixture and 29 profiling test cases.
+- Profiled the original customer file and independently reconciled the aggregate
+  results with in-memory DuckDB queries, without changing the existing warehouse.
+- Saved docs/data/customers-profile.json and documented its meaning in
+  docs/customers-profiling.md and the data dictionary.
+- Observed 99,441 records, unique nonblank customer_id values, 96,096 distinct
+  customer_unique_id values, 2,997 logical identifiers with multiple records,
+  zero blank cells, and zero invalid nonblank postal-prefix formats.
+- There are 23,995 records with a format-valid prefix starting with zero,
+  supporting the proposed VARCHAR storage policy. Prefix validity means five
+  ASCII digits, not a verified postal registry or geolocation match.
+- That profiling increment was read-only. The subsequent loader and reference
+  checks are described above.
 
 ## Typed orders ingestion
 
@@ -53,7 +189,7 @@ are next; commits and pushes still require separate explicit authorization.
 - Orders: 99,441 rows, with nonblank and unique order_id and customer_id values.
   Later read-only exploration for the dataset walkthrough found 96,096 distinct
   customer_unique_id values in customers and complete orders-to-customer coverage.
-  Customer ingestion and repeatable relationship tests are not implemented yet.
+  Customer ingestion and repeatable relationship tests are now implemented.
 - Flagged 166 carrier handoffs before purchase, 23 customer deliveries before
   carrier handoff, and 8 delivered orders without a valid customer delivery date.
   Nonblank timestamp parsing failures: zero. Originals were not cleaned or edited.
@@ -102,8 +238,9 @@ are next; commits and pushes still require separate explicit authorization.
 
 - Locked dependency synchronization succeeds offline after the initial download.
 - Ruff lint and formatting checks pass.
-- Pytest: 39 offline tests pass on CPython 3.14.4: one data-stack integration test,
-  eleven profiling cases, and 27 transactional loading cases.
+- Pytest: 247 offline tests pass on CPython 3.14.4: 216 existing plus 31
+  foundation completion integration cases. Coverage includes exact money, typed-key behavior,
+  relationship protection, rollback, and missing-observation behavior.
 - Source distribution and wheel builds pass using uv's bundled build backend.
 - Archive inspection confirms that the package is present, tests are included in
   the source distribution, and local tooling, caches, and the environment are
@@ -118,12 +255,19 @@ The integration test also confirms that DuckDB's Pandas conversion turns decimal
 values into floating-point values. Exact monetary assertions use Python `Decimal`
 values obtained before DataFrame conversion.
 
-The current increment reran lint and all 39 tests. The real warehouse matches its
-source profile and the repeated load reproduced all values. Build contents and SQL
-resource use were checked with an installed wheel outside the repo, sharing the
-existing locked runtime dependencies without editable-source imports. Warehouse
-ignore rules and documentation links are checked as part of completion. No API
-credentials are required by the loader.
+Completion passed lint and all 247 tests. Every typed payment value matches its
+source, the five earlier snapshots were preserved, all six reload paths are
+repeatable, and a fresh rebuild matches every typed value. All nine raw digests
+remain unchanged. CSV/Decimal calculations independently reconcile every order
+and all five SQL reference answers.
+
+The installed wheel reconstructed all six real snapshots outside the repository
+in isolated mode and reproduced the reference answers, reconciliation summary,
+and earlier monthly metric. Altering an expected answer correctly failed with
+exit code 2. Package resources, ignore rules, JSON artifacts, and local document
+links were checked. The wheel check reused locked third-party dependencies;
+it was not a fresh download or clean dependency resolution. The earlier profiling
+checkpoint's unchanged warehouse-byte claim applies only to that read-only step.
 
 No commits or pushes have been performed by the assistant. At the start of source
 discovery the working tree was clean, the branch tracked origin/chore/project-setup,
@@ -134,10 +278,10 @@ and the setup files were already committed in 07bd80c.
 - Docker and VS Code WSL interoperability could not be verified during inspection.
 - The publisher's license label is confirmed. Applicable terms for any future
   publication of data or derived artifacts must be considered for that use.
-- File headers and row counts are observed for all files. Orders has a reusable
-  profiler and typed loader. Selected cross-file keys and cardinalities were
-  explored read-only; dedicated validators, loaders, and business metrics for
-  those tables are still pending.
+- Six tables, five reference edges, per-order reconciliation, and six reference
+  examples are implemented and checked. Reviews, geolocation, and category
+  translations remain unimplemented beyond acquisition inspection; add them when
+  a scoped business question needs them.
 - The typed orders load preserves nullable dates and chronology anomalies.
   Future metric eligibility rules must be explicit.
 - Full replacement is designed for the current static snapshot and ingestion
@@ -146,6 +290,12 @@ and the setup files were already committed in 07bd80c.
 
 ## Next milestone
 
-Review the typed load walkthrough, then implement repeatable customer and item
-validation and ingestion. Reconcile relationships and define initial metrics
-before analytical joins. No LLM, backend, or UI work is part of this increment.
+Begin a separately scoped LLM integration increment: expose the documented
+schema/metric context and obtain a structured SQL proposal for a bounded question.
+Check model/SDK availability and cost at that point. Generated SQL must not execute
+until query policy is implemented; the current fixed SQL is application-owned.
+The current request authorized completion of Data Foundation, not later phases.
+
+Continue identifying component, learning objective, connection to the future
+assistant, and validation evidence before each block. No commits or pushes have
+been performed by the assistant. Hosted CI run status remains unqueried.
