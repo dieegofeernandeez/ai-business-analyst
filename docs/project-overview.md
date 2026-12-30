@@ -14,6 +14,10 @@ for history, [architecture](architecture.md) for boundaries, and the
 The original six-week labels are a sequence of phases, not calendar deadlines
 or a percentage estimate.
 
+For the distinction between repositories, modules, and runtime deployment units,
+see the [component map](components.md). It proposes a data preparation job,
+an analyst backend, and a web interface, sharing one repository and Python package.
+
 ## Project route
 
 ```mermaid

@@ -290,6 +290,14 @@ and the setup files were already committed in 07bd80c.
 
 ## Next milestone
 
+The user asked how logical components relate to repositories and production
+deployments. Added components.md and linked it from architecture, README, and
+overview. The proposal keeps one repository/package, three initial operational
+units (data job, backend, web), and internal module boundaries introduced when
+needed. Current source paths and CLIs are preserved; no service or container is
+implemented by this documentation change. The full suite was not rerun; the
+latest implementation result remains 247 passing tests.
+
 Begin a separately scoped LLM integration increment: expose the documented
 schema/metric context and obtain a structured SQL proposal for a bounded question.
 Check model/SDK availability and cost at that point. Generated SQL must not execute

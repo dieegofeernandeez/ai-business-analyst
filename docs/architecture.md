@@ -34,8 +34,12 @@ See [completion](data-foundation.md), [payment ingestion](payments-ingestion.md)
 
 ## Application boundaries
 
-Use a modular monolith: one repository and one Python package, with modules added
-as their responsibilities are implemented.
+Use one repository and one Python package, with modules added as their
+responsibilities are implemented. Keep the backend as a modular monolith. The
+proposed initial operational boundaries are a data preparation job, the analyst
+backend, and a web interface; separate deployment does not require separate
+repositories. See [components and deployment units](components.md) for the
+current/planned module map, dependency rules, and snapshot lifecycle limits.
 
 | Boundary | Responsibility | Planned phase |
 | --- | --- | --- |

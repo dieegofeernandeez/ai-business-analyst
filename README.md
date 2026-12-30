@@ -18,6 +18,9 @@ See the [completion checkpoint](docs/data-foundation.md).
 For a map of completed work, the current checkpoint, and proposed next steps, see
 the [project progress overview](docs/project-overview.md).
 
+For code responsibilities and proposed job/backend/web deployment boundaries,
+see [components and deployment units](docs/components.md).
+
 ## Requirements
 
 - Ubuntu under WSL2, or a compatible Linux development environment.
